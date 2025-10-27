@@ -34,8 +34,48 @@ Vector<T> add(const Vector<T>& a, const Vector<T>& b)
     } 
     return c; 
 } 
+template <typename T> 
+Vector<T> operator+ (const Vector<T>& a, const Vector<T>& b)
+{ // b 
+    Vector<T> c(a.size()); 
+    for (size_t i = 0; i < a.size(); i++) 
+    { 
+        c[i] = a[i] + b[i]; 
+    } 
+    return c; 
+} 
+template <typename T> 
+Vector<T> operator- (const Vector<T>& a, const Vector<T>& b)
+{ // b 
+    Vector<T> c(a.size()); 
+    for (size_t i = 0; i < a.size(); i++) 
+    { 
+        c[i] = a[i] - b[i]; 
+    } 
+    return c; 
+}
 template<typename T> 
 bool equals(const Vector<T>& a, const Vector<T>& b)
+{  // c 
+    if (&a == &b) return true; 
+    if (a.size() != b.size()) return false; 
+    for (size_t i = 0; i < a.size(); i++) 
+    { 
+        if (a[i] != b[i]) return false; 
+    } 
+    return true; 
+};
+bool operator== (const Vector<T>& a, const Vector<T>& b)
+{  // c 
+    if (&a == &b) return true; 
+    if (a.size() != b.size()) return false; 
+    for (size_t i = 0; i < a.size(); i++) 
+    { 
+        if (a[i] != b[i]) return false; 
+    } 
+    return true; 
+};
+bool operator=! (const Vector<T>& a, const Vector<T>& b)
 {  // c 
     if (&a == &b) return true; 
     if (a.size() != b.size()) return false; 
