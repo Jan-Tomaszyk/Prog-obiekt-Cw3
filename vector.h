@@ -22,7 +22,11 @@ class Vector
     {      // a 
         return data[index]; 
     }
-       
+    T& operator<< (std:stream)
+    {
+        //return data
+    }
+
 }; 
 template <typename T> 
 Vector<T> add(const Vector<T>& a, const Vector<T>& b)
